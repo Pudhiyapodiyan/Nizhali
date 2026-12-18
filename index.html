@@ -863,6 +863,392 @@ footer{
 }
 .modal-body{color:var(--ink-muted);margin-bottom:1.15rem}
 .modal-list{padding-left:1.15rem;margin-top:.6rem;display:grid;gap:.35rem}
+
+/* Order ID Bar & Track Order */
+.order-id-bar{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:.6rem;
+  background:color-mix(in srgb,var(--sun) 16%,var(--surface));
+  border:1.5px dashed color-mix(in srgb,var(--sun) 70%,var(--border));
+  border-radius:.85rem;
+  padding:.65rem .9rem;
+  margin-bottom:1.1rem;
+}
+.order-id-label{
+  font-size:.82rem;
+  font-weight:700;
+  color:var(--ink-muted);
+  text-transform:uppercase;
+  letter-spacing:.04em;
+}
+.order-id-code{
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:1rem;
+  font-weight:800;
+  color:var(--ink);
+  letter-spacing:.03em;
+}
+.track-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:1.65rem;
+  box-shadow:.55rem .55rem 0 var(--shade);
+}
+.track-form{
+  display:flex;
+  flex-wrap:wrap;
+  gap:.7rem;
+  align-items:center;
+}
+.track-form input{
+  flex:1;
+  min-width:12rem;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:.75rem;
+  padding:.68rem .9rem;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-weight:700;
+  letter-spacing:.02em;
+}
+.recent-orders{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:.45rem;
+  margin-top:.85rem;
+  font-size:.84rem;
+  color:var(--ink-muted);
+}
+.recent-chip{
+  background:var(--surface);
+  border:1px solid var(--border);
+  color:var(--ink);
+  border-radius:999px;
+  padding:.22rem .68rem;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:.78rem;
+  font-weight:700;
+  cursor:pointer;
+}
+.recent-chip:hover{border-color:var(--red);color:var(--red)}
+.track-result{
+  margin-top:1.25rem;
+  padding:1.2rem;
+  border-radius:1rem;
+  background:var(--surface);
+  border:1px solid var(--border);
+  display:none;
+}
+.track-result.show{display:block}
+.track-result-head{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  align-items:center;
+  gap:.65rem;
+  margin-bottom:1rem;
+}
+.status-pill{
+  display:inline-block;
+  padding:.25rem .72rem;
+  border-radius:999px;
+  font-size:.78rem;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.04em;
+  background:color-mix(in srgb,var(--teal) 18%,transparent);
+  color:var(--teal);
+}
+.status-pill.cancelled{
+  background:color-mix(in srgb,var(--red) 16%,transparent);
+  color:var(--red);
+}
+.track-steps{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:.6rem;
+  margin:1rem 0 1.15rem;
+}
+@media (max-width:560px){.track-steps{grid-template-columns:1fr 1fr}}
+.track-step{
+  text-align:center;
+  padding:.65rem .45rem;
+  border-radius:.75rem;
+  background:var(--card);
+  border:1px solid var(--border);
+  font-size:.8rem;
+  font-weight:600;
+  color:var(--ink-muted);
+}
+.track-step.done{
+  border-color:var(--teal);
+  color:var(--ink);
+  background:color-mix(in srgb,var(--teal) 12%,var(--card));
+}
+.track-step.current{
+  border-color:var(--sun);
+  color:var(--ink);
+  background:color-mix(in srgb,var(--sun) 22%,var(--card));
+  box-shadow:0 .18rem 0 var(--shade);
+}
+.btn-danger-outline{
+  padding:.48rem .95rem;
+  border-radius:999px;
+  font-size:.86rem;
+  font-weight:700;
+  cursor:pointer;
+  border:1.5px solid var(--red);
+  color:var(--red);
+  background:transparent;
+  transition:background .15s,color .15s;
+}
+.btn-danger-outline:hover{background:var(--red);color:#fff}
+
+/* Welcome Greeting Toast */
+.welcome-toast{
+  position:fixed;
+  left:1rem;
+  bottom:1.15rem;
+  z-index:55;
+  display:flex;
+  align-items:center;
+  gap:.75rem;
+  max-width:min(22.5rem,calc(100vw - 5.5rem));
+  background:var(--card);
+  color:var(--ink);
+  border:1.5px solid color-mix(in srgb,var(--sun) 65%,var(--border));
+  border-radius:1rem;
+  padding:.7rem .85rem;
+  box-shadow:.3rem .3rem 0 var(--shade),0 .6rem 1.5rem rgba(0,0,0,.14);
+  transform:translateY(130%);
+  opacity:0;
+  pointer-events:none;
+  transition:transform .35s cubic-bezier(.22,1,.36,1),opacity .3s ease;
+}
+.welcome-toast.show{
+  transform:translateY(0);
+  opacity:1;
+  pointer-events:auto;
+}
+.welcome-icon{
+  width:2rem;
+  height:2rem;
+  border-radius:50%;
+  background:linear-gradient(135deg,var(--sun),var(--red));
+  color:#fff;
+  display:grid;
+  place-items:center;
+  font-size:1rem;
+  flex-shrink:0;
+}
+.welcome-text{
+  font-size:.86rem;
+  line-height:1.3;
+  flex:1;
+}
+.welcome-text strong{display:block;font-size:.9rem;color:var(--ink)}
+.welcome-text span{color:var(--ink-muted)}
+.welcome-actions{display:flex;align-items:center;gap:.35rem;flex-shrink:0}
+.welcome-chat-btn{
+  background:var(--sun);
+  color:var(--sun-ink);
+  border:0;
+  border-radius:999px;
+  padding:.3rem .68rem;
+  font-size:.78rem;
+  font-weight:700;
+  cursor:pointer;
+  white-space:nowrap;
+}
+.welcome-close{
+  background:transparent;
+  border:0;
+  color:var(--ink-muted);
+  font-size:.95rem;
+  cursor:pointer;
+  padding:.2rem;
+  line-height:1;
+}
+
+/* Floating Bilingual FAQ Chatbot */
+.chat-fab{
+  position:fixed;
+  right:1.15rem;
+  bottom:calc(1.15rem + env(safe-area-inset-bottom,0px));
+  z-index:56;
+  width:3.45rem;
+  height:3.45rem;
+  border-radius:50%;
+  border:0;
+  background:linear-gradient(135deg,var(--red),#d63b60);
+  color:#fff;
+  font-size:1.45rem;
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  box-shadow:.25rem .28rem 0 var(--shade),0 .55rem 1.4rem rgba(184,38,74,.35);
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+.chat-fab:hover{transform:translateY(-2px) scale(1.04)}
+.chat-fab-dot{
+  position:absolute;
+  top:.2rem;
+  right:.2rem;
+  width:.75rem;
+  height:.75rem;
+  border-radius:50%;
+  background:var(--sun);
+  border:2px solid var(--card);
+}
+.chat-widget{
+  position:fixed;
+  right:1.15rem;
+  bottom:calc(5.2rem + env(safe-area-inset-bottom,0px));
+  z-index:58;
+  width:min(22rem,calc(100vw - 2.3rem));
+  max-height:min(30rem,calc(100vh - 7.5rem));
+  display:none;
+  flex-direction:column;
+  background:var(--card);
+  color:var(--ink);
+  border:1px solid var(--border);
+  border-radius:1.25rem;
+  overflow:hidden;
+  box-shadow:.4rem .4rem 0 var(--shade),0 1rem 2.4rem rgba(0,0,0,.22);
+}
+.chat-widget.open{display:flex}
+.chat-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:.65rem;
+  padding:.8rem 1rem;
+  background:var(--ink);
+  color:#fff;
+}
+.chat-head-info{display:flex;align-items:center;gap:.55rem}
+.chat-avatar{
+  width:1.85rem;
+  height:1.85rem;
+  border-radius:.85rem .85rem .15rem .15rem;
+  background:var(--sun);
+  color:var(--sun-ink);
+  font-family:"Baloo Thambi 2",sans-serif;
+  font-weight:800;
+  font-size:.95rem;
+  display:grid;
+  place-items:center;
+  flex-shrink:0;
+}
+.chat-head strong{display:block;font-size:.95rem;line-height:1.15}
+.chat-status{font-size:.72rem;opacity:.85;display:flex;align-items:center;gap:.3rem}
+.chat-status::before{content:"";width:.45rem;height:.45rem;border-radius:50%;background:#4ade80}
+.chat-close-btn{
+  background:rgba(255,255,255,.16);
+  color:#fff;
+  border:0;
+  width:1.85rem;
+  height:1.85rem;
+  border-radius:50%;
+  cursor:pointer;
+  font-weight:700;
+}
+.chat-messages{
+  padding:.85rem;
+  overflow-y:auto;
+  display:flex;
+  flex-direction:column;
+  gap:.6rem;
+  background:var(--surface);
+  flex:1;
+  min-height:10rem;
+}
+.chat-msg{
+  max-width:86%;
+  padding:.55rem .78rem;
+  border-radius:.95rem;
+  font-size:.88rem;
+  line-height:1.42;
+  white-space:pre-line;
+}
+.chat-msg.bot{
+  align-self:flex-start;
+  background:var(--card);
+  color:var(--ink);
+  border:1px solid var(--border);
+  border-bottom-left-radius:.25rem;
+}
+.chat-msg.user{
+  align-self:flex-end;
+  background:var(--sun);
+  color:var(--sun-ink);
+  font-weight:600;
+  border-bottom-right-radius:.25rem;
+}
+.chat-msg-link{
+  display:inline-block;
+  margin-top:.4rem;
+  font-size:.8rem;
+  font-weight:700;
+  color:var(--red);
+  text-decoration:underline;
+}
+.chat-quick{
+  display:flex;
+  flex-wrap:wrap;
+  gap:.38rem;
+  padding:.55rem .75rem;
+  background:var(--card);
+  border-top:1px solid var(--border);
+}
+.chat-chip{
+  background:var(--surface);
+  border:1px solid var(--border);
+  color:var(--ink);
+  padding:.26rem .62rem;
+  border-radius:999px;
+  font-size:.76rem;
+  font-weight:600;
+  cursor:pointer;
+  transition:border-color .15s,background .15s;
+}
+.chat-chip:hover{border-color:var(--red);background:color-mix(in srgb,var(--sun) 16%,var(--card))}
+.chat-input-row{
+  display:flex;
+  gap:.4rem;
+  padding:.6rem .7rem;
+  background:var(--card);
+  border-top:1px solid var(--border);
+}
+.chat-input-row input{
+  flex:1;
+  min-width:0;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:999px;
+  padding:.42rem .8rem;
+  font-size:.86rem;
+}
+.chat-send-btn{
+  background:var(--ink);
+  color:var(--bg);
+  border:0;
+  border-radius:999px;
+  padding:.42rem .85rem;
+  font-size:.82rem;
+  font-weight:700;
+  cursor:pointer;
+}
+@media (max-width:520px){
+  .welcome-toast{left:.75rem;bottom:1rem;max-width:calc(100vw - 5.25rem)}
+  .chat-widget{right:.75rem;bottom:4.85rem;width:calc(100vw - 1.5rem)}
+  .chat-fab{right:.85rem;bottom:calc(.85rem + env(safe-area-inset-bottom,0px));width:3.2rem;height:3.2rem}
+}
 </style>
 </head>
 <body>
@@ -878,6 +1264,7 @@ footer{
       <a href="#classes" data-i18n="nav_classes">Classes</a>
       <a href="#decor" data-i18n="nav_decor">Decor</a>
       <a href="#order" data-i18n="nav_order">Order</a>
+      <a href="#track" data-i18n="nav_track">Track</a>
       <a href="#about" data-i18n="nav_about">About</a>
     </nav>
     <div class="header-actions">
@@ -891,6 +1278,7 @@ footer{
     <a href="#classes" data-i18n="nav_classes">Classes</a>
     <a href="#decor" data-i18n="nav_decor">Decor</a>
     <a href="#order" data-i18n="nav_order">Order</a>
+    <a href="#track" data-i18n="nav_track">Track</a>
     <a href="#about" data-i18n="nav_about">About</a>
   </div>
 </header>
@@ -1141,6 +1529,13 @@ footer{
       </div>
 
       <form class="order-form-card" id="orderForm">
+        <div class="order-id-bar">
+          <div>
+            <span class="order-id-label" data-i18n="lbl_order_id">Auto Order ID</span><br>
+            <span class="order-id-code" id="currentOrderId">NZL-00000000-0000</span>
+          </div>
+          <button type="button" class="btn-sm" id="newOrderIdBtn" data-i18n="btn_new_id">Refresh ID</button>
+        </div>
         <div class="form-grid">
           <div class="field">
             <label for="serviceSelect" data-i18n="lbl_service">What are you looking for?</label>
@@ -1178,6 +1573,37 @@ footer{
         </div>
         <p class="status-msg" id="formStatus" role="status"></p>
       </form>
+    </div>
+  </section>
+
+  <section id="track" class="sec">
+    <div class="sec-head">
+      <div>
+        <h2 data-i18n="track_title">Track your order</h2>
+        <p class="sec-lead" data-i18n="track_lead">Enter your auto-generated Order ID (for example NZL-20261218-4821) to check its status.</p>
+      </div>
+    </div>
+    <div class="track-card">
+      <form class="track-form" id="trackForm">
+        <input type="text" id="trackInput" placeholder="e.g. NZL-20261218-4821" autocomplete="off" aria-label="Order ID">
+        <button type="submit" class="btn-primary" id="trackBtn" data-i18n="btn_track">Check Status</button>
+      </form>
+      <div class="recent-orders" id="recentOrders"></div>
+      <div class="track-result" id="trackResult" aria-live="polite">
+        <div class="track-result-head">
+          <div>
+            <strong id="trOrderId" class="order-id-code"></strong>
+            <p id="trService" style="font-size:.9rem;color:var(--ink-muted);margin-top:.15rem"></p>
+          </div>
+          <span class="status-pill" id="trStatusPill">Received</span>
+        </div>
+        <div class="track-steps" id="trSteps"></div>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem">
+          <span id="trMeta" style="font-size:.86rem;color:var(--ink-muted)"></span>
+          <button type="button" class="btn-danger-outline" id="cancelOrderBtn" data-i18n="btn_cancel_order">Cancel order</button>
+        </div>
+      </div>
+      <p class="status-msg" id="trackStatus" role="status"></p>
     </div>
   </section>
 
@@ -1235,6 +1661,44 @@ footer{
   </div>
 </div>
 
+<!-- Welcome Greeting Toast -->
+<div class="welcome-toast" id="welcomeToast" role="status" aria-live="polite">
+  <div class="welcome-icon" aria-hidden="true">🎨</div>
+  <div class="welcome-text">
+    <strong id="welcomeTitle">Welcome to Nizhali!</strong>
+    <span id="welcomeSub">Handmade art, classes &amp; custom gifts.</span>
+  </div>
+  <div class="welcome-actions">
+    <button type="button" class="welcome-chat-btn" id="welcomeChatBtn">Chat</button>
+    <button type="button" class="welcome-close" id="welcomeCloseBtn" aria-label="Dismiss greeting">✕</button>
+  </div>
+</div>
+
+<!-- Floating Bilingual FAQ Chatbot -->
+<button type="button" class="chat-fab" id="chatFab" aria-label="Open Nizhali FAQ assistant" aria-expanded="false" aria-controls="chatWidget">
+  <span aria-hidden="true">💬</span>
+  <span class="chat-fab-dot" aria-hidden="true"></span>
+</button>
+
+<section class="chat-widget" id="chatWidget" role="dialog" aria-label="Nizhali FAQ assistant">
+  <div class="chat-head">
+    <div class="chat-head-info">
+      <div class="chat-avatar" aria-hidden="true">நி</div>
+      <div>
+        <strong id="chatHeaderTitle">Nizhali Assistant</strong>
+        <span class="chat-status" id="chatHeaderStatus">Online · Instant FAQ</span>
+      </div>
+    </div>
+    <button type="button" class="chat-close-btn" id="chatCloseBtn" aria-label="Close chat">✕</button>
+  </div>
+  <div class="chat-messages" id="chatMessages"></div>
+  <div class="chat-quick" id="chatQuick"></div>
+  <form class="chat-input-row" id="chatForm">
+    <input type="text" id="chatInput" placeholder="Ask about portraits, classes..." autocomplete="off">
+    <button type="submit" class="chat-send-btn" id="chatSendBtn">Send</button>
+  </form>
+</section>
+
 <script>
 // ============================================================
 // SITE_CONFIG: Add your contact details here before publishing
@@ -1243,6 +1707,8 @@ const SITE_CONFIG = {
   proprietor: "Chandralekha",
   instagramHandle: "nizhali.arts",
   whatsappNumber: "", // Country code + number, e.g. "919876543210"
+  phoneNumber: "",    // Optional: call number for support/cancellations, e.g. "+919876543210"
+  ordersApiUrl: "",   // Optional: Google Apps Script Web App URL for live cloud order tracking
   email: "",          // e.g. "hello@nizhali.in"
   instagram: "https://www.instagram.com/nizhali.arts/",
   upiId: "",          // e.g. "nizhali@okaxis"
@@ -1331,7 +1797,7 @@ const DETAILS = {
 
 const I18N = {
   en: {
-    nav_gallery: "Gallery", nav_classes: "Classes", nav_decor: "Decor", nav_order: "Order", nav_about: "About",
+    nav_gallery: "Gallery", nav_classes: "Classes", nav_decor: "Decor", nav_order: "Order", nav_track: "Track", nav_about: "About",
     hero_eyebrow: "Handcrafted Studio",
     hero_sub: "Nizhali: art made by hand",
     hero_copy: "Hand-drawn portraits, craft classes, and artwork for your walls and celebrations.",
@@ -1372,10 +1838,14 @@ const I18N = {
     about_owner_label: "Proprietor",
     about_owner_name: "Chandralekha",
     about_follow: "Follow us on",
+    lbl_order_id: "Auto Order ID", btn_new_id: "Refresh ID",
+    track_title: "Track your order",
+    track_lead: "Enter your auto-generated Order ID (for example NZL-20261218-4821) to check its status.",
+    btn_track: "Check Status", btn_cancel_order: "Cancel order",
     footer_copy: "© 2026 Nizhali (நிழலி) · Proprietor: Chandralekha"
   },
   ta: {
-    nav_gallery: "படைப்புகள்", nav_classes: "வகுப்புகள்", nav_decor: "அலங்காரம்", nav_order: "ஆர்டர்", nav_about: "எங்களைப் பற்றி",
+    nav_gallery: "படைப்புகள்", nav_classes: "வகுப்புகள்", nav_decor: "அலங்காரம்", nav_order: "ஆர்டர்", nav_track: "நிலை", nav_about: "எங்களைப் பற்றி",
     hero_eyebrow: "கைவினைக் கலைக்கூடம்",
     hero_sub: "நிழலி: கைகளால் உருவாகும் கலை",
     hero_copy: "கைவண்ண ஓவியங்கள், கலை வகுப்புகள், மற்றும் உங்கள் இல்லம் & விழாக்களுக்கான அலங்காரப் படைப்புகள்.",
@@ -1416,6 +1886,10 @@ const I18N = {
     about_owner_label: "உரிமையாளர்",
     about_owner_name: "சந்திரலேகா",
     about_follow: "எங்களைப் பின்தொடர",
+    lbl_order_id: "ஆர்டர் எண்", btn_new_id: "புதிய எண்",
+    track_title: "உங்கள் ஆர்டரைக் கண்காணிக்க",
+    track_lead: "உங்கள் ஆர்டர் எண்ணை (எ.கா. NZL-20261218-4821) உள்ளிட்டு நிலையைப் பார்க்கவும்.",
+    btn_track: "நிலை பார்க்க", btn_cancel_order: "ஆர்டரை ரத்து செய்",
     footer_copy: "© 2026 நிழலி (Nizhali) · உரிமையாளர்: சந்திரலேகா"
   }
 };
@@ -1459,6 +1933,7 @@ function applyLang(lang){
   });
   langToggle.textContent = lang === "en" ? "தமிழ்" : "EN";
   savePref("nizhali_lang", lang);
+  if(typeof updateChatLang === "function") updateChatLang(lang);
 }
 
 langToggle.addEventListener("click", () => {
@@ -1523,13 +1998,30 @@ function populateOptions(service, preferredOption){
   updatePreview();
 }
 
+let currentOrderIdVal = "";
+function generateOrderId(){
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, "0");
+  const d = String(now.getDate()).padStart(2, "0");
+  const rand = Math.floor(1000 + Math.random() * 9000);
+  return `NZL-${y}${m}${d}-${rand}`;
+}
+function refreshOrderId(){
+  currentOrderIdVal = generateOrderId();
+  const el = document.getElementById("currentOrderId");
+  if(el) el.textContent = currentOrderIdVal;
+  updatePreview();
+}
+
 function buildInquiryText(){
   const name = clientName.value.trim() || "A visitor";
   const service = serviceSelect.value;
   const opt = optionSelect.value;
   const date = neededDate.value ? neededDate.value : "Flexible";
   const notes = notesInput.value.trim() || "Looking for ideas and pricing.";
-  return `Hi Nizhali! I'm ${name}.\nService: ${service} (${opt})\nNeeded by / Dates: ${date}\nNotes: ${notes}`;
+  const oid = currentOrderIdVal || "NZL-PENDING";
+  return `Hi Nizhali! I'm ${name}.\nOrder ID: ${oid}\nService: ${service} (${opt})\nNeeded by / Dates: ${date}\nNotes: ${notes}`;
 }
 
 function updatePreview(){
@@ -1607,23 +2099,71 @@ document.querySelectorAll("[data-detail]").forEach(btn => {
   });
 });
 
+function loadLocalOrders(){
+  try{ return JSON.parse(localStorage.getItem("nizhali_orders") || "[]"); }catch(e){ return []; }
+}
+function saveLocalOrders(list){
+  try{ localStorage.setItem("nizhali_orders", JSON.stringify(list.slice(0, 25))); }catch(e){}
+}
+function recordOrder(orderObj){
+  const list = loadLocalOrders().filter(o => o.id !== orderObj.id);
+  list.unshift(orderObj);
+  saveLocalOrders(list);
+  if(SITE_CONFIG.ordersApiUrl){
+    try{
+      fetch(SITE_CONFIG.ordersApiUrl, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(orderObj)
+      }).catch(() => {});
+    }catch(e){}
+  }
+  renderRecentOrders();
+}
+
 document.getElementById("orderForm").addEventListener("submit", e => {
   e.preventDefault();
+  const placedId = currentOrderIdVal || generateOrderId();
+  const orderObj = {
+    id: placedId,
+    name: clientName.value.trim() || "Visitor",
+    service: serviceSelect.value,
+    option: optionSelect.value,
+    date: neededDate.value || "Flexible",
+    notes: notesInput.value.trim(),
+    status: "Received",
+    createdAt: new Date().toLocaleDateString()
+  };
   const msg = buildInquiryText();
+  recordOrder(orderObj);
+  copyText(msg);
+
+  const thanksTitle = currentLang === "ta" ? "உங்கள் ஆர்டருக்கு நன்றி!" : "Thank you for your order!";
+  const thanksLine = currentLang === "ta"
+    ? "உங்கள் ஒவ்வொரு ஆர்டரும் எங்களின் கலைக் கனவுகளை நனவாக்க உதவுகிறது. உங்களுக்காகச் சிறப்பாக உருவாக்கக் காத்திருக்கிறோம்."
+    : "Every order you place helps bring our creative dreams to life. We truly appreciate your support and can't wait to craft something special for you.";
+
   if(SITE_CONFIG.whatsappNumber){
     const url = "https://wa.me/" + SITE_CONFIG.whatsappNumber.replace(/\D/g, "") + "?text=" + encodeURIComponent(msg);
     window.open(url, "_blank", "noopener");
-    formStatus.textContent = "Opening WhatsApp with your inquiry...";
-  } else {
-    copyText(msg);
-    openModal(
-      "Your inquiry is ready",
-      `<p>Your formatted message has been copied to your clipboard. Add your WhatsApp number in <code>SITE_CONFIG.whatsappNumber</code> inside this file to enable one-click WhatsApp sending.</p><div class="preview-box">${msg}</div>`,
-      "Copy Again",
-      () => { copyText(msg); formStatus.textContent = "Copied to clipboard!"; closeModal(); }
-    );
-    formStatus.textContent = "Message copied — ready to send once a WhatsApp number is added.";
   }
+
+  openModal(
+    thanksTitle,
+    `<p style="color:var(--ink);font-weight:600;margin-bottom:.6rem">${thanksLine}</p>
+     <p style="font-size:.9rem">Your Order ID: <strong class="order-id-code">${placedId}</strong></p>
+     <div class="preview-box">${msg}</div>`,
+    currentLang === "ta" ? "நிலையைக் கண்காணிக்க" : "Track This Order",
+    () => {
+      closeModal();
+      document.getElementById("trackInput").value = placedId;
+      showTrackedOrder(placedId);
+      document.getElementById("track").scrollIntoView({ behavior: "smooth" });
+    }
+  );
+  formStatus.textContent = `Order ${placedId} saved! ${thanksLine}`;
+  refreshOrderId();
 });
 
 // Footer optional links
@@ -1749,6 +2289,348 @@ document.getElementById("payStripeBtn").addEventListener("click", () => {
   }
 });
 
+// Welcome Greeting + Floating Bilingual FAQ Chatbot
+const CHAT_DATA = {
+  en: {
+    header: "Nizhali Assistant",
+    status: "Online · Instant FAQ",
+    placeholder: "Ask about portraits, classes...",
+    send: "Send",
+    chatBtn: "Chat",
+    welcomeSub: "Handmade art, classes & custom gifts.",
+    returning: "Welcome back to Nizhali!",
+    greetMorning: "Good morning! Welcome to Nizhali!",
+    greetAfternoon: "Good afternoon! Welcome to Nizhali!",
+    greetEvening: "Good evening! Welcome to Nizhali!",
+    botIntro: "I can help with portraits, live events, classes, decor, ordering, and payment options. Tap a question below or type yours!",
+    fallback: "I'm an instant FAQ guide. Try asking about portraits, live events, classes, decor, payments, or Instagram — or jump to the Order form to message us directly!",
+    quick: [
+      { id: "portraits", label: "Portraits" },
+      { id: "live", label: "Live events" },
+      { id: "classes", label: "Classes" },
+      { id: "decor", label: "Decor" },
+      { id: "order", label: "Order & pay" },
+      { id: "insta", label: "@nizhali.arts" }
+    ],
+    answers: {
+      portraits: { text: "We create hand-drawn portraits from your photos (graphite, charcoal, or ink) and thoughtful handmade gifts like tassels and keychains.", linkText: "Explore gallery →", href: "#gallery" },
+      live: { text: "Yes! We draw live portraits right in front of your guests at weddings, birthdays, and family celebrations.", linkText: "Book a live event →", href: "#order" },
+      classes: { text: "We run small-batch drawing and craft classes for children (6–12 yrs), teens & adults, plus weekend workshops.", linkText: "View class tracks →", href: "#classes" },
+      decor: { text: "We plan custom wall art, shadow-box frames, welcome boards, and event decor tailored to your space and palette.", linkText: "See decor projects →", href: "#decor" },
+      order: { text: "Use the How to order form to build your inquiry and get a design idea & quote. We support UPI / QR, Razorpay, and Stripe payment links once configured.", linkText: "Go to Order & Pay →", href: "#order" },
+      insta: { text: "Follow us on Instagram @nizhali.arts to see recent handmade art, portraits, and studio updates! Proprietor: Chandralekha.", linkText: "Open @nizhali.arts ↗", href: "https://www.instagram.com/nizhali.arts/", external: true }
+    }
+  },
+  ta: {
+    header: "நிழலி உதவியாளர்",
+    status: "இணைப்பில் · உடனடி தகவல்",
+    placeholder: "ஓவியம், வகுப்பு பற்றி கேளுங்கள்...",
+    send: "அனுப்பு",
+    chatBtn: "கேளுங்கள்",
+    welcomeSub: "கைவண்ண ஓவியம், வகுப்புகள் & பரிசுகள்.",
+    returning: "நிழலிக்கு மீண்டும் நல்வரவு!",
+    greetMorning: "காலை வணக்கம்! நிழலிக்கு நல்வரவு!",
+    greetAfternoon: "மதிய வணக்கம்! நிழலிக்கு நல்வரவு!",
+    greetEvening: "மாலை வணக்கம்! நிழலிக்கு நல்வரவு!",
+    botIntro: "ஓவியங்கள், நேரடி நிகழ்ச்சிகள், வகுப்புகள், அலங்காரம், ஆர்டர் மற்றும் கட்டண விவரங்களைத் தெரிந்துகொள்ள கீழே தட்டவும் அல்லது கேள்வி தட்டச்சு செய்யவும்!",
+    fallback: "நான் உடனடி FAQ உதவியாளர். ஓவியம், நேரடி நிகழ்வு, வகுப்பு, அலங்காரம், கட்டணம் அல்லது Instagram பற்றி கேளுங்கள் — அல்லது ஆர்டர் படிவத்தைப் பயன்படுத்துங்கள்!",
+    quick: [
+      { id: "portraits", label: "ஓவியங்கள்" },
+      { id: "live", label: "நேரடி ஓவியம்" },
+      { id: "classes", label: "வகுப்புகள்" },
+      { id: "decor", label: "அலங்காரம்" },
+      { id: "order", label: "ஆர்டர் & கட்டணம்" },
+      { id: "insta", label: "@nizhali.arts" }
+    ],
+    answers: {
+      portraits: { text: "உங்கள் புகைப்படங்களிலிருந்து கையால் வரையப்பட்ட ஓவியங்கள் மற்றும் தனிப்பயன் கைவினைப் பரிசுகளை (tassels, keychains) உருவாக்குகிறோம்.", linkText: "படைப்புகளைப் பார்க்க →", href: "#gallery" },
+      live: { text: "ஆம்! திருமணம், பிறந்தநாள் மற்றும் குடும்ப விழாக்களில் விருந்தினர்களின் கண்முன்னே நேரடி ஓவியம் வரைந்து தருகிறோம்.", linkText: "முன்பதிவு செய்ய →", href: "#order" },
+      classes: { text: "குழந்தைகள் (6–12), இளைஞர் & பெரியவர்கள் மற்றும் வார இறுதிப் பயிற்சிகளுக்கான சிறிய குழு ஓவியம் & கைவினை வகுப்புகள் நடத்துகிறோம்.", linkText: "வகுப்புகளைப் பார்க்க →", href: "#classes" },
+      decor: { text: "உங்கள் இடத்திற்கும் விழாவிற்கும் ஏற்ற சுவர் ஓவியம், பிரேம் மற்றும் விழா அலங்காரங்களை வடிவமைத்துத் தருகிறோம்.", linkText: "அலங்காரம் பார்க்க →", href: "#decor" },
+      order: { text: "கீழே உள்ள ஆர்டர் படிவத்தில் உங்கள் தேவையை அனுப்புங்கள். விலை உறுதியானதும் UPI / QR, Razorpay, Stripe மூலம் செலுத்தலாம்.", linkText: "ஆர்டர் பகுதிக்குச் செல்ல →", href: "#order" },
+      insta: { text: "புதிய படைப்புகளைக் காண Instagram-இல் @nizhali.arts பக்கத்தைப் பின்தொடருங்கள்! உரிமையாளர்: சந்திரலேகா.", linkText: "@nizhali.arts திறக்க ↗", href: "https://www.instagram.com/nizhali.arts/", external: true }
+    }
+  }
+};
+
+const welcomeToast = document.getElementById("welcomeToast");
+const welcomeTitle = document.getElementById("welcomeTitle");
+const welcomeSub = document.getElementById("welcomeSub");
+const welcomeChatBtn = document.getElementById("welcomeChatBtn");
+const welcomeCloseBtn = document.getElementById("welcomeCloseBtn");
+const chatFab = document.getElementById("chatFab");
+const chatWidget = document.getElementById("chatWidget");
+const chatCloseBtn = document.getElementById("chatCloseBtn");
+const chatMessages = document.getElementById("chatMessages");
+const chatQuick = document.getElementById("chatQuick");
+const chatForm = document.getElementById("chatForm");
+const chatInput = document.getElementById("chatInput");
+const chatHeaderTitle = document.getElementById("chatHeaderTitle");
+const chatHeaderStatus = document.getElementById("chatHeaderStatus");
+const chatSendBtn = document.getElementById("chatSendBtn");
+let chatInitialized = false;
+let toastTimer = null;
+
+function getGreetingText(lang, isReturning){
+  const d = CHAT_DATA[lang] || CHAT_DATA.en;
+  if(isReturning) return d.returning;
+  const hr = new Date().getHours();
+  if(hr < 12) return d.greetMorning;
+  if(hr < 17) return d.greetAfternoon;
+  return d.greetEvening;
+}
+
+function appendChatMsg(text, who, linkObj){
+  const div = document.createElement("div");
+  div.className = "chat-msg " + who;
+  div.textContent = text;
+  if(linkObj && linkObj.href){
+    const a = document.createElement("a");
+    a.className = "chat-msg-link";
+    a.href = linkObj.href;
+    a.textContent = linkObj.linkText;
+    if(linkObj.external){
+      a.target = "_blank";
+      a.rel = "noopener";
+    } else {
+      a.addEventListener("click", () => toggleChat(false));
+    }
+    div.appendChild(document.createElement("br"));
+    div.appendChild(a);
+  }
+  chatMessages.appendChild(div);
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+function renderChatQuick(lang){
+  const d = CHAT_DATA[lang] || CHAT_DATA.en;
+  chatQuick.innerHTML = "";
+  d.quick.forEach(item => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "chat-chip";
+    b.textContent = item.label;
+    b.addEventListener("click", () => handleFaqTopic(item.id, item.label));
+    chatQuick.appendChild(b);
+  });
+}
+
+function handleFaqTopic(topicId, labelText){
+  const d = CHAT_DATA[currentLang] || CHAT_DATA.en;
+  if(labelText) appendChatMsg(labelText, "user");
+  const ans = d.answers[topicId];
+  if(ans){
+    appendChatMsg(ans.text, "bot", ans);
+  } else {
+    appendChatMsg(d.fallback, "bot", { linkText: d.answers.order.linkText, href: "#order" });
+  }
+}
+
+function matchFaqQuery(q){
+  const s = q.toLowerCase();
+  if(/insta|follow|@|chandralekha|owner|proprietor|பின்தொடர|சந்திரலேகா|உரிமையாளர்/.test(s)) return "insta";
+  if(/live|event|wedding|birthday|party|நேரடி|விழா|திருமண/.test(s)) return "live";
+  if(/class|batch|learn|kid|adult|workshop|வகுப்பு|பயிற்சி|குழந்தை/.test(s)) return "classes";
+  if(/decor|wall|frame|backdrop|அலங்கார|சுவர்/.test(s)) return "decor";
+  if(/track|cancel|order id|status|pay|upi|razorpay|stripe|price|quote|order|cost|whatsapp|ஆர்டர்|கட்டண|விலை|நிலை|ரத்து/.test(s)) return "order";
+  if(/portrait|photo|draw|pencil|gift|tassel|keychain|craft|ஓவிய|பரிசு|புகைப்பட/.test(s)) return "portraits";
+  return null;
+}
+
+function updateChatLang(lang){
+  const d = CHAT_DATA[lang] || CHAT_DATA.en;
+  const isReturning = loadPref("nizhali_visited") === "1";
+  welcomeTitle.textContent = getGreetingText(lang, isReturning);
+  welcomeSub.textContent = d.welcomeSub;
+  welcomeChatBtn.textContent = d.chatBtn;
+  chatHeaderTitle.textContent = d.header;
+  chatHeaderStatus.textContent = d.status;
+  chatInput.placeholder = d.placeholder;
+  chatSendBtn.textContent = d.send;
+  renderChatQuick(lang);
+}
+
+function toggleChat(open){
+  const next = typeof open === "boolean" ? open : !chatWidget.classList.contains("open");
+  chatWidget.classList.toggle("open", next);
+  chatFab.setAttribute("aria-expanded", String(next));
+  if(next){
+    welcomeToast.classList.remove("show");
+    if(!chatInitialized){
+      chatInitialized = true;
+      const d = CHAT_DATA[currentLang] || CHAT_DATA.en;
+      const isReturning = loadPref("nizhali_visited") === "1";
+      appendChatMsg(getGreetingText(currentLang, isReturning) + "\n" + d.botIntro, "bot");
+    }
+    chatInput.focus();
+  }
+}
+
+chatFab.addEventListener("click", () => toggleChat());
+chatCloseBtn.addEventListener("click", () => toggleChat(false));
+welcomeChatBtn.addEventListener("click", () => toggleChat(true));
+welcomeCloseBtn.addEventListener("click", () => welcomeToast.classList.remove("show"));
+
+chatForm.addEventListener("submit", e => {
+  e.preventDefault();
+  const q = chatInput.value.trim();
+  if(!q) return;
+  appendChatMsg(q, "user");
+  chatInput.value = "";
+  const topic = matchFaqQuery(q);
+  const d = CHAT_DATA[currentLang] || CHAT_DATA.en;
+  if(topic && d.answers[topic]){
+    appendChatMsg(d.answers[topic].text, "bot", d.answers[topic]);
+  } else {
+    appendChatMsg(d.fallback, "bot", { linkText: d.answers.order.linkText, href: "#order" });
+  }
+});
+
+// Show welcome greeting shortly after page load
+(function showWelcomeGreeting(){
+  const isReturning = loadPref("nizhali_visited") === "1";
+  updateChatLang(currentLang);
+  setTimeout(() => {
+    if(!chatWidget.classList.contains("open")){
+      welcomeTitle.textContent = getGreetingText(currentLang, isReturning);
+      welcomeToast.classList.add("show");
+      savePref("nizhali_visited", "1");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => welcomeToast.classList.remove("show"), 9000);
+    }
+  }, 900);
+})();
+
+// Track Order & Cancel Retention Flow
+const trackForm = document.getElementById("trackForm");
+const trackInput = document.getElementById("trackInput");
+const trackResult = document.getElementById("trackResult");
+const trackStatus = document.getElementById("trackStatus");
+const recentOrdersEl = document.getElementById("recentOrders");
+const cancelOrderBtn = document.getElementById("cancelOrderBtn");
+const TRACK_STEPS = ["Received", "In Progress", "Ready", "Completed"];
+let activeTrackedId = "";
+
+document.getElementById("newOrderIdBtn").addEventListener("click", refreshOrderId);
+
+function renderRecentOrders(){
+  const list = loadLocalOrders();
+  if(!list.length){
+    recentOrdersEl.innerHTML = "";
+    return;
+  }
+  const label = currentLang === "ta" ? "சமீபத்திய ஆர்டர்கள்:" : "Recent on this device:";
+  recentOrdersEl.innerHTML = `<span>${label}</span>` + list.slice(0, 4).map(o =>
+    `<button type="button" class="recent-chip" data-track-id="${o.id}">${o.id}</button>`
+  ).join("");
+  recentOrdersEl.querySelectorAll("[data-track-id]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const id = btn.getAttribute("data-track-id");
+      trackInput.value = id;
+      showTrackedOrder(id);
+    });
+  });
+}
+
+function renderOrderCard(order){
+  activeTrackedId = order.id;
+  document.getElementById("trOrderId").textContent = order.id;
+  document.getElementById("trService").textContent = `${order.service} — ${order.option}`;
+  document.getElementById("trMeta").textContent = `Placed on ${order.createdAt || "today"} · Needed: ${order.date || "Flexible"}`;
+
+  const pill = document.getElementById("trStatusPill");
+  pill.textContent = order.status || "Received";
+  const isCancelled = (order.status || "").toLowerCase() === "cancelled";
+  pill.classList.toggle("cancelled", isCancelled);
+
+  const stepsEl = document.getElementById("trSteps");
+  const idx = TRACK_STEPS.findIndex(s => s.toLowerCase() === (order.status || "received").toLowerCase());
+  const activeIdx = idx === -1 ? 0 : idx;
+  stepsEl.innerHTML = TRACK_STEPS.map((step, i) => {
+    let cls = "track-step";
+    if(!isCancelled){
+      if(i < activeIdx) cls += " done";
+      else if(i === activeIdx) cls += " current";
+    }
+    return `<div class="${cls}">${step}</div>`;
+  }).join("");
+
+  cancelOrderBtn.style.display = (isCancelled || activeIdx >= 3) ? "none" : "inline-block";
+  trackResult.classList.add("show");
+  trackStatus.textContent = "";
+}
+
+function showTrackedOrder(rawId){
+  const id = (rawId || "").trim().toUpperCase();
+  if(!id){
+    trackStatus.textContent = "Please enter an Order ID (for example NZL-20261218-4821).";
+    trackResult.classList.remove("show");
+    return;
+  }
+  const local = loadLocalOrders().find(o => o.id.toUpperCase() === id);
+  if(local){
+    renderOrderCard(local);
+    return;
+  }
+  if(SITE_CONFIG.ordersApiUrl){
+    trackStatus.textContent = "Checking live order status...";
+    fetch(SITE_CONFIG.ordersApiUrl + "?id=" + encodeURIComponent(id))
+      .then(r => r.json())
+      .then(data => {
+        if(data && data.id){
+          renderOrderCard(data);
+        } else {
+          trackResult.classList.remove("show");
+          trackStatus.textContent = `No order found for ${id}. Double-check the ID or message us on WhatsApp.`;
+        }
+      })
+      .catch(() => {
+        trackResult.classList.remove("show");
+        trackStatus.textContent = "Could not reach the live tracking sheet right now. Please try again shortly.";
+      });
+    return;
+  }
+  trackResult.classList.remove("show");
+  trackStatus.textContent = `No order found on this device for ${id}. Place an order above to test live tracking, or connect SITE_CONFIG.ordersApiUrl for cloud sync.`;
+}
+
+trackForm.addEventListener("submit", e => {
+  e.preventDefault();
+  showTrackedOrder(trackInput.value);
+});
+
+cancelOrderBtn.addEventListener("click", () => {
+  if(!activeTrackedId) return;
+  const heading = currentLang === "ta"
+    ? "அடடா… ஏதாவது சரியில்லையா?"
+    : "Oh no… did something feel wrong?";
+  const bodyMsg = currentLang === "ta"
+    ? "ஒரு நிமிடம் நேரம் இருக்கிறதா? எங்களை அழைக்கவும் — உடனே சரிசெய்து தருகிறோம்!"
+    : "Do you have a minute? Call us — we'd love to fix it for you!";
+  const callHref = SITE_CONFIG.phoneNumber
+    ? `<a class="btn-primary" href="tel:${SITE_CONFIG.phoneNumber.replace(/[^+\d]/g, "")}" style="display:inline-flex;margin-top:.75rem">Call us (${SITE_CONFIG.phoneNumber})</a>`
+    : `<p style="font-size:.84rem;color:var(--ink-muted);margin-top:.65rem">Tip: Add your phone number in <code>SITE_CONFIG.phoneNumber</code> to show a one-tap Call button here.</p>`;
+
+  openModal(
+    heading,
+    `<p style="color:var(--ink);font-weight:600;font-size:1rem">${bodyMsg}</p>${callHref}`,
+    currentLang === "ta" ? "ரத்து செய்வதை உறுதி செய்" : "Yes, cancel order",
+    () => {
+      const list = loadLocalOrders();
+      const target = list.find(o => o.id === activeTrackedId);
+      if(target){
+        target.status = "Cancelled";
+        saveLocalOrders(list);
+        renderOrderCard(target);
+      }
+      closeModal();
+      trackStatus.textContent = currentLang === "ta"
+        ? `ஆர்டர் ${activeTrackedId} ரத்து செய்யப்பட்டது. எப்போது வேண்டுமானாலும் எங்களைத் தொடர்பு கொள்ளலாம்.`
+        : `Order ${activeTrackedId} has been cancelled. Reach out anytime if we can help!`;
+    }
+  );
+});
+
 // Init
 const savedTheme = loadPref("nizhali_theme");
 if(savedTheme){ applyTheme(savedTheme); }
@@ -1757,8 +2639,11 @@ else { applyTheme("light"); }
 
 const savedLang = loadPref("nizhali_lang");
 if(savedLang && I18N[savedLang]) applyLang(savedLang);
+else updateChatLang(currentLang);
 
 populateOptions(serviceSelect.value);
+refreshOrderId();
+renderRecentOrders();
 </script>
 </body>
 </html>
