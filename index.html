@@ -444,6 +444,14 @@ section.sec{padding:3rem 0}
 .art-card h3{font-size:1.35rem;margin-bottom:.35rem}
 .art-card p{color:var(--ink-muted);font-size:.96rem}
 .card-actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.35rem}
+.prod-thumbs{display:flex;gap:.45rem;margin:.55rem 0 .2rem}
+.prod-thumbs button{
+  width:3.1rem;height:3.1rem;padding:0;overflow:hidden;cursor:pointer;
+  border-radius:.55rem;border:2px solid var(--border);background:var(--surface);
+}
+.prod-thumbs button.active{border-color:var(--sun)}
+.prod-thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.price-note{font-size:.84rem !important;font-weight:600;color:var(--ink-muted)}
 .btn-sm{
   padding:.48rem .95rem;
   border-radius:999px;
@@ -1711,7 +1719,7 @@ const SITE_CONFIG = {
   instagramHandle: "nizhali.arts",
   whatsappNumber: "917708218355", // Country code + number
   phoneNumber: "",    // Optional: call number for support/cancellations, e.g. "+919876543210"
-  ordersApiUrl: "https://script.google.com/macros/s/AKfycbywLD-th6zQaK1NUszYEfjs2AUxLhLvuEo7lQwPqOhF2mf020KORT17hjAw7uCUvrE/exec",   // Optional: Google Apps Script Web App URL for live cloud order tracking
+  ordersApiUrl: "https://script.google.com/macros/s/AKfycbwE1pvtlXW-8RcV9IX1BvJKYVYmZ0fDCtiDwHU1YcB0JXZp3hZwCFcrMk1CGC5GziObRA/exec",   // Optional: Google Apps Script Web App URL for live cloud order tracking
   email: "",          // e.g. "hello@nizhali.in"
   instagram: "https://www.instagram.com/nizhali.arts/",
   upiId: "nizhali@upi",
@@ -1816,7 +1824,7 @@ const I18N = {
     btn_pay_stripe: "Pay via Stripe",
     gallery_title: "Gallery and shop",
     gallery_lead: "Every piece is drawn or assembled by hand, made to order around your occasion.",
-    filter_all: "All", filter_portraits: "Portraits", filter_crafts: "Craft Pieces",
+    btn_quote: "Ask for quote", price_note: "Price depends on your customisation.", filter_all: "All", filter_portraits: "Portraits", filter_crafts: "Craft Pieces",
     card_live_title: "Live portraits", card_live_desc: "Drawn by hand, in front of you, at your event.",
     card_photo_title: "Portraits from a photo", card_photo_desc: "Send a photo and get a hand-drawn keepsake.",
     card_craft_title: "Craft pieces", card_craft_desc: "New handmade work is coming soon — custom requests open.",
@@ -1864,7 +1872,7 @@ const I18N = {
     btn_pay_stripe: "Stripe மூலம் செலுத்த",
     gallery_title: "படைப்புகளும் விற்பனையும்",
     gallery_lead: "ஒவ்வொரு படைப்பும் உங்கள் நிகழ்விற்கும் விருப்பத்திற்கும் ஏற்ப கைகளால் உருவாக்கப்படுகிறது.",
-    filter_all: "அனைத்தும்", filter_portraits: "ஓவியங்கள்", filter_crafts: "கைவினைப் பொருட்கள்",
+    btn_quote: "விலை கேட்க", price_note: "உங்கள் தேவைக்கேற்ப விலை மாறும்.", filter_all: "அனைத்தும்", filter_portraits: "ஓவியங்கள்", filter_crafts: "கைவினைப் பொருட்கள்",
     card_live_title: "நேரடி ஓவியம் (Live)", card_live_desc: "உங்கள் விழாவில் உங்கள் கண்முன்னே கையால் வரையப்படும் ஓவியம்.",
     card_photo_title: "புகைப்பட ஓவியம்", card_photo_desc: "புகைப்படத்தை அனுப்புங்கள், கைவண்ண ஓவியமாகப் பெறுங்கள்.",
     card_craft_title: "கைவினைப் படைப்புகள்", card_craft_desc: "புதிய படைப்புகள் விரைவில் — தனிப்பயன் ஆர்டர்கள் திறந்துள்ளன.",
@@ -1969,6 +1977,108 @@ document.querySelectorAll(".pill[data-filter]").forEach(btn => {
     });
   });
 });
+
+// Products from the Google Sheet "Products" tab (admin = your Google Sheet)
+(function loadProducts(){
+  if(!SITE_CONFIG.ordersApiUrl) return;
+  const grid = document.getElementById("galleryGrid");
+  const tr = key => (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key];
+
+  function safeImg(src, alt){
+    const img = document.createElement("img");
+    img.alt = alt || "";
+    img.loading = "lazy";
+    img.referrerPolicy = "no-referrer";
+    img.addEventListener("error", () => { img.style.display = "none"; });
+    if(/^https:\/\//i.test(src)) img.src = src;
+    return img;
+  }
+
+  function buildCard(p){
+    const card = document.createElement("article");
+    card.className = "art-card";
+    card.setAttribute("data-category", p.category === "crafts" ? "crafts" : "portraits");
+    card.setAttribute("data-product", "1");
+
+    const top = document.createElement("div");
+    const frame = document.createElement("div");
+    frame.className = "arch-frame " + (p.category === "crafts" ? "c" : "b");
+    const photos = Array.isArray(p.photos) ? p.photos.filter(u => /^https:\/\//i.test(u)).slice(0, 3) : [];
+    const main = safeImg(photos[0], p.title);
+    frame.appendChild(main);
+    top.appendChild(frame);
+
+    if(photos.length > 1){
+      const thumbs = document.createElement("div");
+      thumbs.className = "prod-thumbs";
+      photos.forEach((src, i) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.setAttribute("aria-label", "Photo " + (i + 1));
+        if(i === 0) b.classList.add("active");
+        b.appendChild(safeImg(src, ""));
+        b.addEventListener("click", () => {
+          main.style.display = "";
+          main.src = src;
+          thumbs.querySelectorAll("button").forEach(x => x.classList.toggle("active", x === b));
+        });
+        thumbs.appendChild(b);
+      });
+      top.appendChild(thumbs);
+    }
+
+    const tag = document.createElement("span");
+    tag.className = "card-tag";
+    tag.textContent = p.category === "crafts" ? "Craft piece" : "Portrait";
+    top.appendChild(tag);
+
+    const h = document.createElement("h3");
+    h.textContent = p.title;
+    top.appendChild(h);
+
+    if(p.description){
+      const d = document.createElement("p");
+      d.textContent = p.description;
+      top.appendChild(d);
+    }
+    const note = document.createElement("p");
+    note.className = "price-note";
+    note.setAttribute("data-i18n", "price_note");
+    note.textContent = tr("price_note");
+    top.appendChild(note);
+    card.appendChild(top);
+
+    const actions = document.createElement("div");
+    actions.className = "card-actions";
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "btn-sm accent";
+    btn.setAttribute("data-i18n", "btn_quote");
+    btn.textContent = tr("btn_quote");
+    btn.addEventListener("click", () => {
+      selectServiceInForm(p.category === "crafts" ? "Craft pieces" : "Portraits from a photo");
+      notesInput.value = "Interested in: " + p.title;
+      updatePreview();
+    });
+    actions.appendChild(btn);
+    card.appendChild(actions);
+    return card;
+  }
+
+  fetch(SITE_CONFIG.ordersApiUrl + "?action=products")
+    .then(r => r.json())
+    .then(data => {
+      if(!data || !Array.isArray(data.products) || !data.products.length) return;
+      const active = document.querySelector(".pill[data-filter].active");
+      const filter = active ? active.getAttribute("data-filter") : "all";
+      data.products.forEach(p => {
+        const card = buildCard(p);
+        if(filter !== "all" && card.getAttribute("data-category") !== filter) card.classList.add("hidden");
+        grid.appendChild(card);
+      });
+    })
+    .catch(() => {});
+})();
 
 // Classes tabs
 let currentTrackKey = "children";
