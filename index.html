@@ -1568,7 +1568,7 @@ footer{
           </div>
           <div class="field">
             <label for="clientPhone" data-i18n="lbl_phone">Mobile number</label>
-            <input id="clientPhone" name="phone" type="tel" inputmode="tel" placeholder="e.g. +91 98765 43210" required>
+            <input id="clientPhone" name="phone" type="tel" inputmode="tel" placeholder="e.g. +91 98765 43210" pattern="[0-9+ \-]{8,18}" title="Enter a valid mobile number (digits, + and spaces only)" required>
           </div>
           <div class="field full">
             <label for="neededDate" data-i18n="lbl_date">Needed by / Preferred dates</label>
@@ -1723,7 +1723,7 @@ const SITE_CONFIG = {
   instagramHandle: "nizhali.arts",
   whatsappNumber: "917708218355", // Country code + number
   phoneNumber: "",    // Optional: call number for support/cancellations, e.g. "+919876543210"
-  ordersApiUrl: "https://script.google.com/macros/s/AKfycbwE1pvtlXW-8RcV9IX1BvJKYVYmZ0fDCtiDwHU1YcB0JXZp3hZwCFcrMk1CGC5GziObRA/exec",   // Optional: Google Apps Script Web App URL for live cloud order tracking
+  ordersApiUrl: "https://script.google.com/macros/s/AKfycbyXuqYI1qmZvP7ow0cnPk9bpanXO6ynA2B_x0lwXIzxp4FX6CygduoKEGogY0T_6h8q_w/exec",   // Optional: Google Apps Script Web App URL for live cloud order tracking
   email: "nizhaliartscrafts@gmail.com",
   instagram: "https://www.instagram.com/nizhali.arts/",
   upiId: "nizhali@upi",
@@ -2264,7 +2264,6 @@ document.getElementById("orderForm").addEventListener("submit", e => {
     date: neededDate.value || "Flexible",
     notes: notesInput.value.trim(),
     status: "Received",
-    notifyEmail: SITE_CONFIG.email || "nizhaliartscrafts@gmail.com",
     createdAt: new Date().toLocaleDateString()
   };
   const msg = buildInquiryText();
