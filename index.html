@@ -1567,6 +1567,10 @@ footer{
             <input id="clientName" name="name" type="text" placeholder="e.g. Karthik / Ananya" required>
           </div>
           <div class="field">
+            <label for="clientPhone" data-i18n="lbl_phone">Mobile number</label>
+            <input id="clientPhone" name="phone" type="tel" inputmode="tel" placeholder="e.g. +91 98765 43210" required>
+          </div>
+          <div class="field full">
             <label for="neededDate" data-i18n="lbl_date">Needed by / Preferred dates</label>
             <input id="neededDate" name="date" type="date">
           </div>
@@ -1720,7 +1724,7 @@ const SITE_CONFIG = {
   whatsappNumber: "917708218355", // Country code + number
   phoneNumber: "",    // Optional: call number for support/cancellations, e.g. "+919876543210"
   ordersApiUrl: "https://script.google.com/macros/s/AKfycbwE1pvtlXW-8RcV9IX1BvJKYVYmZ0fDCtiDwHU1YcB0JXZp3hZwCFcrMk1CGC5GziObRA/exec",   // Optional: Google Apps Script Web App URL for live cloud order tracking
-  email: "",          // e.g. "hello@nizhali.in"
+  email: "nizhaliartscrafts@gmail.com",
   instagram: "https://www.instagram.com/nizhali.arts/",
   upiId: "nizhali@upi",
   upiName: "Nizhali Studio",
@@ -1842,7 +1846,7 @@ const I18N = {
     step2_t: "Design & quote", step2_d: "We share a design idea and price.",
     step3_t: "Handcrafted for you", step3_d: "You confirm, and we start making it.",
     lbl_service: "What are you looking for?", lbl_option: "Style / Batch / Format",
-    lbl_name: "Your name", lbl_date: "Needed by / Preferred dates", lbl_notes: "Details, size, or space notes",
+    lbl_name: "Your name", lbl_phone: "Mobile number", lbl_date: "Needed by / Preferred dates", lbl_notes: "Details, size, or space notes",
     btn_whatsapp: "Send on WhatsApp", btn_copy: "Copy Message",
     about_title: "About Nizhali",
     about_copy: "Nizhal means shadow. Nizhali is a new art and craft brand that makes things by hand and teaches others to make them too.",
@@ -1890,7 +1894,7 @@ const I18N = {
     step2_t: "வடிவமைப்பு & விலை", step2_d: "நாங்கள் வடிவமைப்பு யோசனையையும் விலையையும் பகிர்கிறோம்.",
     step3_t: "உருவாக்கம்", step3_d: "நீங்கள் உறுதி செய்தவுடன் கையால் உருவாக்கத் தொடங்குகிறோம்.",
     lbl_service: "என்ன தேவை?", lbl_option: "வகை / பிரிவு",
-    lbl_name: "உங்கள் பெயர்", lbl_date: "தேவைப்படும் தேதி", lbl_notes: "கூடுதல் விவரங்கள்",
+    lbl_name: "உங்கள் பெயர்", lbl_phone: "மொபைல் எண்", lbl_date: "தேவைப்படும் தேதி", lbl_notes: "கூடுதல் விவரங்கள்",
     btn_whatsapp: "WhatsApp-இல் அனுப்ப", btn_copy: "செய்தியை நகலெடுக்க",
     about_title: "நிழலி பற்றி",
     about_copy: "நிழல் என்றால் சாயை. நிழலி என்பது கைகளால் கலைப் பொருட்களை உருவாக்கி, பிறருக்கும் கற்றுக்கொடுக்கும் புதிய கலை முயற்சி.",
@@ -1916,6 +1920,7 @@ const mobileDrawer = document.getElementById("mobileDrawer");
 const serviceSelect = document.getElementById("serviceSelect");
 const optionSelect = document.getElementById("optionSelect");
 const clientName = document.getElementById("clientName");
+const clientPhone = document.getElementById("clientPhone");
 const neededDate = document.getElementById("neededDate");
 const notesInput = document.getElementById("notesInput");
 const messagePreview = document.getElementById("messagePreview");
@@ -2129,12 +2134,13 @@ function refreshOrderId(){
 
 function buildInquiryText(){
   const name = clientName.value.trim() || "A visitor";
+  const phone = clientPhone.value.trim() || "Not provided";
   const service = serviceSelect.value;
   const opt = optionSelect.value;
   const date = neededDate.value ? neededDate.value : "Flexible";
   const notes = notesInput.value.trim() || "Looking for ideas and pricing.";
   const oid = currentOrderIdVal || "NZL-PENDING";
-  return `Hi Nizhali! I'm ${name}.\nOrder ID: ${oid}\nService: ${service} (${opt})\nNeeded by / Dates: ${date}\nNotes: ${notes}`;
+  return `Hi Nizhali! I'm ${name}.\nOrder ID: ${oid}\nMobile: ${phone}\nService: ${service} (${opt})\nNeeded by / Dates: ${date}\nNotes: ${notes}`;
 }
 
 function updatePreview(){
@@ -2155,7 +2161,7 @@ document.querySelectorAll("[data-select-service]").forEach(btn => {
 });
 
 serviceSelect.addEventListener("change", () => populateOptions(serviceSelect.value));
-[optionSelect, clientName, neededDate, notesInput].forEach(el => {
+[optionSelect, clientName, clientPhone, neededDate, notesInput].forEach(el => {
   el.addEventListener("input", updatePreview);
 });
 
@@ -2252,11 +2258,13 @@ document.getElementById("orderForm").addEventListener("submit", e => {
   const orderObj = {
     id: placedId,
     name: clientName.value.trim() || "Visitor",
+    phone: clientPhone.value.trim(),
     service: serviceSelect.value,
     option: optionSelect.value,
     date: neededDate.value || "Flexible",
     notes: notesInput.value.trim(),
     status: "Received",
+    notifyEmail: SITE_CONFIG.email || "nizhaliartscrafts@gmail.com",
     createdAt: new Date().toLocaleDateString()
   };
   const msg = buildInquiryText();
@@ -2277,10 +2285,19 @@ document.getElementById("orderForm").addEventListener("submit", e => {
     ? "WhatsApp-இல் Send அழுத்தினால் மட்டுமே உங்கள் ஆர்டர் எங்களுக்கு வந்து சேரும்."
     : "Your order reaches us once you press Send in WhatsApp.";
   const waBtnLabel = currentLang === "ta" ? "WhatsApp-இல் அனுப்பு" : "Open WhatsApp";
+  const mailUrl = SITE_CONFIG.email
+    ? "mailto:" + SITE_CONFIG.email + "?subject=" + encodeURIComponent("New Nizhali Order " + placedId) + "&body=" + encodeURIComponent(msg)
+    : "";
+  const mailBtn = mailUrl
+    ? `<a class="btn-secondary" href="${mailUrl}" style="display:inline-flex;margin:.3rem 0 .6rem .4rem">${currentLang === "ta" ? "மின்னஞ்சல் அனுப்பு" : "Send via Email"}</a>`
+    : "";
   const waBlock = waUrl
     ? `<p style="font-size:.9rem;margin:.4rem 0">${waNote}</p>
-       <a class="btn-primary" href="${waUrl}" target="_blank" rel="noopener" style="display:inline-flex;margin:.3rem 0 .6rem">${waBtnLabel}</a>`
-    : `<p style="font-size:.9rem;margin:.4rem 0">${currentLang === "ta" ? "செய்தி நகலெடுக்கப்பட்டது. Instagram @nizhali.arts-இல் ஒட்டி அனுப்புங்கள்." : "Message copied. Please paste it to us on Instagram @nizhali.arts."}</p>`;
+       <div style="display:flex;flex-wrap:wrap;gap:.35rem;align-items:center">
+         <a class="btn-primary" href="${waUrl}" target="_blank" rel="noopener" style="display:inline-flex;margin:.3rem 0 .6rem">${waBtnLabel}</a>
+         ${mailBtn}
+       </div>`
+    : `<p style="font-size:.9rem;margin:.4rem 0">${currentLang === "ta" ? "செய்தி நகலெடுக்கப்பட்டது. Instagram @nizhali.arts-இல் ஒட்டி அனுப்புங்கள்." : "Message copied. Please paste it to us on Instagram @nizhali.arts."}</p>${mailBtn}`;
 
   openModal(
     thanksTitle,
