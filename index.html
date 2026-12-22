@@ -832,6 +832,8 @@ footer{
   gap:1rem;
 }
 .footer-links{display:flex;flex-wrap:wrap;gap:1.1rem}
+.footer-credit{margin-top:1.1rem;text-align:center;font-size:.88rem;color:var(--ink-muted)}
+.footer-credit .heart{color:var(--red);margin:0 .15rem}
 .footer-links a:hover{color:var(--red)}
 
 /* Modal */
@@ -1584,7 +1586,6 @@ footer{
 
         <div class="form-actions">
           <button type="submit" class="btn-primary" id="whatsappBtn" data-i18n="btn_whatsapp">Send on WhatsApp</button>
-          <button type="button" class="btn-secondary" id="copyBtn" data-i18n="btn_copy">Copy Message</button>
         </div>
         <p class="status-msg" id="formStatus" role="status"></p>
       </form>
@@ -1643,6 +1644,13 @@ footer{
             </svg>
             <span data-i18n="about_follow">Follow us on</span> <strong>@nizhali.arts</strong>
           </a>
+          <a class="insta-pill" id="aboutEmailPill" href="mailto:nizhaliartscrafts@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="3" ry="3"/>
+              <polyline points="22,6 12,13 2,6"/>
+            </svg>
+            <strong id="aboutEmailText">nizhaliartscrafts@gmail.com</strong>
+          </a>
         </div>
       </div>
     </div>
@@ -1659,6 +1667,7 @@ footer{
       <a href="#order">Order</a>
     </div>
   </div>
+  <div class="wrap footer-credit"><span data-i18n="footer_craft_a">Designed &amp; crafted with</span> <span class="heart" aria-hidden="true">♥</span> <span data-i18n="footer_craft_b">Pudhiyapodiyan</span></div>
 </footer>
 
 <!-- Detail / Inquiry Modal -->
@@ -1857,7 +1866,7 @@ const I18N = {
     track_title: "Track your order",
     track_lead: "Enter your auto-generated Order ID (for example NZL-20261218-4821) to check its status.",
     btn_track: "Check Status", btn_cancel_order: "Cancel order",
-    footer_copy: "© 2026 Nizhali (நிழலி) · Proprietor: Chandralekha"
+    footer_copy: "© 2026 Nizhali (நிழலி) · Proprietor: Chandralekha", footer_craft_a: "Designed & crafted with", footer_craft_b: "Pudhiyapodiyan"
   },
   ta: {
     nav_gallery: "படைப்புகள்", nav_classes: "வகுப்புகள்", nav_decor: "அலங்காரம்", nav_order: "ஆர்டர்", nav_track: "நிலை", nav_about: "எங்களைப் பற்றி",
@@ -1905,7 +1914,7 @@ const I18N = {
     track_title: "உங்கள் ஆர்டரைக் கண்காணிக்க",
     track_lead: "உங்கள் ஆர்டர் எண்ணை (எ.கா. NZL-20261218-4821) உள்ளிட்டு நிலையைப் பார்க்கவும்.",
     btn_track: "நிலை பார்க்க", btn_cancel_order: "ஆர்டரை ரத்து செய்",
-    footer_copy: "© 2026 நிழலி (Nizhali) · உரிமையாளர்: சந்திரலேகா"
+    footer_copy: "© 2026 நிழலி (Nizhali) · உரிமையாளர்: சந்திரலேகா", footer_craft_a: "அன்புடன் வடிவமைத்தது", footer_craft_b: "Pudhiyapodiyan"
   }
 };
 
@@ -2182,12 +2191,6 @@ function fallbackCopy(text){
   document.body.removeChild(ta);
 }
 
-document.getElementById("copyBtn").addEventListener("click", () => {
-  copyText(buildInquiryText()).then(() => {
-    formStatus.textContent = "Inquiry message copied! You can paste it into WhatsApp, Instagram, or email.";
-  });
-});
-
 // Modal
 const modalBackdrop = document.getElementById("modalBackdrop");
 const modalTitle = document.getElementById("modalTitle");
@@ -2268,7 +2271,6 @@ document.getElementById("orderForm").addEventListener("submit", e => {
   };
   const msg = buildInquiryText();
   recordOrder(orderObj);
-  copyText(msg);
 
   const thanksTitle = currentLang === "ta" ? "உங்கள் ஆர்டருக்கு நன்றி!" : "Thank you for your order!";
   const thanksLine = currentLang === "ta"
@@ -2296,7 +2298,7 @@ document.getElementById("orderForm").addEventListener("submit", e => {
          <a class="btn-primary" href="${waUrl}" target="_blank" rel="noopener" style="display:inline-flex;margin:.3rem 0 .6rem">${waBtnLabel}</a>
          ${mailBtn}
        </div>`
-    : `<p style="font-size:.9rem;margin:.4rem 0">${currentLang === "ta" ? "செய்தி நகலெடுக்கப்பட்டது. Instagram @nizhali.arts-இல் ஒட்டி அனுப்புங்கள்." : "Message copied. Please paste it to us on Instagram @nizhali.arts."}</p>${mailBtn}`;
+    : `<p style="font-size:.9rem;margin:.4rem 0">${currentLang === "ta" ? "உங்கள் ஆர்டர் விவரங்களை Instagram @nizhali.arts-இல் அனுப்புங்கள்." : "Please send your order details to us on Instagram @nizhali.arts."}</p>${mailBtn}`;
 
   openModal(
     thanksTitle,
@@ -2319,6 +2321,13 @@ document.getElementById("orderForm").addEventListener("submit", e => {
 // Footer optional links
 (function initFooter(){
   const fl = document.getElementById("footerLinks");
+  if(SITE_CONFIG.email){
+    const pill = document.getElementById("aboutEmailPill");
+    if(pill){
+      pill.href = "mailto:" + SITE_CONFIG.email;
+      document.getElementById("aboutEmailText").textContent = SITE_CONFIG.email;
+    }
+  }
   if(SITE_CONFIG.email){
     const a = document.createElement("a");
     a.href = "mailto:" + SITE_CONFIG.email;
